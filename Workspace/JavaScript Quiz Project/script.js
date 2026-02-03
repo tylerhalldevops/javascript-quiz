@@ -36,56 +36,50 @@ let score = 0;
 let answerSelected = false;
 
 function loadQuestion() {
-    const currentQuestion = quizData[currentQuestionIndex];
+    const question = quizData[currentQuestionIndex];
     
-    // Update question text
-    document.getElementById('question-container').textContent = currentQuestion.question;
+    document.getElementById('question-container').textContent = question.question;
     
-    // Clear previous options
     const optionsContainer = document.getElementById('options-container');
     optionsContainer.innerHTML = '';
     
-    // Reset next button state
-    const nextButton = document.getElementById('next-button');
-    nextButton.disabled = true;
+    const nextBtn = document.getElementById('next-button');
+    nextBtn.disabled = true;
     answerSelected = false;
     
-    // Create option buttons
-    currentQuestion.options.forEach((option, index) => {
-        const optionButton = document.createElement('button');
-        optionButton.textContent = option;
-        optionButton.addEventListener('click', () => selectOption(index));
-        optionsContainer.appendChild(optionButton);
+    question.options.forEach((option, index) => {
+        const btn = document.createElement('button');
+        btn.textContent = option;
+        btn.addEventListener('click', function() {
+            selectOption(index);
+        });
+        optionsContainer.appendChild(btn);
     });
 }
 
 function selectOption(selectedIndex) {
-    if (answerSelected) return; // Prevent multiple selections
+    if (answerSelected) return;
     
     answerSelected = true;
-    const currentQuestion = quizData[currentQuestionIndex];
+    const question = quizData[currentQuestionIndex];
     const buttons = document.querySelectorAll('#options-container button');
     
-    // Disable all buttons
-    buttons.forEach(button => button.disabled = true);
+    buttons.forEach(function(button) {
+        button.disabled = true;
+    });
     
-    // Check if correct
-    if (selectedIndex === currentQuestion.answer) {
+    if (selectedIndex === question.answer) {
         score++;
-        // Add green color/feedback for correct answer
         buttons[selectedIndex].classList.add('correct');
     } else {
-        // Add red color/feedback for incorrect answer
         buttons[selectedIndex].classList.add('incorrect');
-        // Also highlight the correct answer in green
-        buttons[currentQuestion.answer].classList.add('correct');
+        buttons[question.answer].classList.add('correct');
     }
     
-    // Enable next button
     document.getElementById('next-button').disabled = false;
 }
 
-document.getElementById('next-button').addEventListener('click', () => {
+document.getElementById('next-button').addEventListener('click', function() {
     currentQuestionIndex++;
     
     if (currentQuestionIndex < quizData.length) {
@@ -98,10 +92,10 @@ document.getElementById('next-button').addEventListener('click', () => {
 function showScore() {
     document.getElementById('quiz-container').classList.add('hidden');
     document.getElementById('score-container').classList.remove('hidden');
-    document.getElementById('score').textContent = `You scored ${score} out of ${quizData.length}`;
+    document.getElementById('score').textContent = 'You scored ' + score + ' out of ' + quizData.length;
 }
 
-document.getElementById('restart-button').addEventListener('click', () => {
+document.getElementById('restart-button').addEventListener('click', function() {
     currentQuestionIndex = 0;
     score = 0;
     answerSelected = false;
@@ -110,5 +104,4 @@ document.getElementById('restart-button').addEventListener('click', () => {
     loadQuestion();
 });
 
-// Initialize quiz on page load
 loadQuestion();
